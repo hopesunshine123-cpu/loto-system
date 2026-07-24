@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALEO - نظام الإغلاق الآمن LOTO</title>
+    <style>
+        :root { --valeo-green: #00a859; --danger-red: #d9534f; --dark-bg: #1e293b; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 15px; }
+        .card { max-width: 500px; background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); margin: 10px auto; border-top: 6px solid var(--valeo-green); }
+        .header { text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px; }
+        .header h1 { color: #0f172a; font-size: 22px; margin: 5px 0; }
+        .badge { background: #fee2e2; color: var(--danger-red); padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; display: inline-block; }
+        .input-group { margin-bottom: 15px; text-align: right; }
+        .input-group label { font-weight: bold; font-size: 14px; display: block; margin-bottom: 5px; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+        .step-item { background: #f1f5f9; border-right: 4px solid #94a3b8; padding: 12px 15px; margin-bottom: 12px; border-radius: 6px; }
+        .step-item label { cursor: pointer; display: flex; align-items: center; font-size: 15px; line-height: 1.4; }
+        .step-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--valeo-green); margin-left: 12px; flex-shrink: 0; }
+        .btn-submit { width: 100%; background: var(--valeo-green); color: white; padding: 14px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .success-msg { display: none; background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 15px; border-radius: 8px; text-align: center; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">
+            <span class="badge">⚠️ إجراءات سلامة إلزامية</span>
+            <h1>نظام الإغلاق والوسم (LOTO)</h1>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">لوحة التحكم والمحركات - Valeo Safety First</p>
+        </div>
+
+        <div class="input-group">
+            <label>اسم الفني المسئول:</label>
+            <input type="text" id="techName" placeholder="أدخل اسمك الكريم">
+        </div>
+
+        <div class="input-group">
+            <label>رقم المحرك / اللوحة (Motor ID):</label>
+            <input type="text" id="motorId" value="MTR-VALEO-01" readonly style="background:#f8fafc;">
+        </div>
+
+        <hr style="border:0; border-top:1px solid #e2e8f0; margin: 20px 0;">
+
+        <h3>خطوات السلامة الإلزامية:</h3>
+
+        <div class="step-item">
+            <label><input type="checkbox" class="loto-check"> <b>1. الإبلاغ:</b> إبلاغ المشغلين بإيقاف المحرك للصيانة.</label>
+        </div>
+        <div class="step-item">
+            <label><input type="checkbox" class="loto-check"> <b>2. الإيقاف:</b> إطفاء المحرك من زر التحكم الرئيسي (Off).</label>
+        </div>
+        <div class="step-item">
+            <label><input type="checkbox" class="loto-check"> <b>3. العزل:</b> فصل القاطع الكهربائي الرئيسي (Circuit Breaker).</label>
+        </div>
+        <div class="step-item">
+            <label><input type="checkbox" class="loto-check"> <b>4. القفل والوسم:</b> تركيب قفل الأمان الشخصي وبطاقة التحذير.</label>
+        </div>
+        <div class="step-item">
+            <label><input type="checkbox" class="loto-check"> <b>5. تفريغ الطاقة:</b> التأكد من تفريغ أي طاقة متبقية.</label>
+        </div>
+        <div class="step-item">
+            <label><input type="checkbox" class="loto-check"> <b>6. التحقق:</b> محاولة تشغيل المحرك للتأكد من العزل التام 100%.</label>
+        </div>
+
+        <button class="btn-submit" onclick="submitLoto()">تأكيد وإتمام السلامة</button>
+
+        <div class="success-msg" id="successBox">
+            ✅ تم تسجيل إتمام خطوات LOTO بنجاح!<br>
+            يمكنك الآن البدء بعملية الصيانة بأمان.
+        </div>
+    </div>
+
+    <script>
+        function submitLoto() {
+            const name = document.getElementById('techName').value;
+            const checkboxes = document.querySelectorAll('.loto-check');
+            let allChecked = true;
+            checkboxes.forEach(cb => { if(!cb.checked) allChecked = false; });
+            if (!name) { alert('الرجاء كتابة اسم الفني أولاً!'); return; }
+            if (!allChecked) { alert('⚠️ تنبيه سلامة: يجب التأشير على جميع الخطوات الـ 6 لضمان الأمان!'); return; }
+            document.getElementById('successBox').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
