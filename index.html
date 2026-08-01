@@ -71,24 +71,30 @@
             text-align: right;
         }
         ol {
-            padding-right: 20px;
+            padding-right: 25px;
             padding-left: 0;
             font-size: 14px;
         }
         li {
             margin-bottom: 18px;
-            padding-right: 5px;
+            padding-right: 8px;
             text-align: right;
+            position: relative;
         }
         li::marker {
             font-weight: bold;
             color: #dc3545;
         }
+        .step-checkbox {
+            margin-left: 10px;
+            transform: scale(1.2);
+            cursor: pointer;
+            accent-color: #dc3545;
+        }
         .bilingual-text {
-            display: block;
+            display: inline;
             font-weight: 600;
             color: #212529;
-            margin-bottom: 3px;
         }
         .en-text {
             color: #555;
@@ -99,6 +105,7 @@
             padding: 4px 8px;
             border-left: 3px solid #dc3545;
             margin-top: 4px;
+            display: block;
         }
         .highlight-box {
             background-color: #fff3cd;
@@ -110,6 +117,29 @@
             font-size: 13px;
             direction: ltr;
             text-align: left;
+        }
+        .submit-section {
+            margin-top: 30px;
+            text-align: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px dashed #ced4da;
+        }
+        .submit-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+        .submit-btn:hover {
+            background-color: #0056b3;
         }
         .note-section {
             margin-top: 25px;
@@ -146,59 +176,80 @@
                 <label for="tagNumber">رقم المعدة / Equipment Tag Number:</label>
                 <input type="text" id="tagNumber" class="input-field" placeholder="اكتب رقم المعدة / Enter tag number...">
             </div>
+            <div class="form-group" style="margin-top: 12px;">
+                <label for="supervisorEmail">إيميل رئيس القسم / Supervisor Email:</label>
+                <input type="email" id="supervisorEmail" class="input-field" value="albatoolalbuloshi@gmail.com" placeholder="البريد الإلكتروني لرئيس القسم">
+            </div>
         </div>
 
         <h2>LOTO Procedure Steps / خطوات العزل:</h2>
         
         <ol>
             <li>
-                <span class="bilingual-text">استلام بطاقة العزل من طالب العمل (التشغيل).</span>
+                <input type="checkbox" class="step-checkbox" id="step1">
+                <label for="step1" class="bilingual-text">استلام بطاقة العزل من طالب العمل (التشغيل).</label>
                 <div class="en-text">Receive LOTO tag id from requestor (Operation).</div>
             </li>
             <li>
-                <span class="bilingual-text">التأكد من أن بطاقة العزل معبأة بالكامل.</span>
+                <input type="checkbox" class="step-checkbox" id="step2">
+                <label for="step2" class="bilingual-text">التأكد من أن بطاقة العزل معبأة بالكامل.</label>
                 <div class="en-text">Check if LOTO Tag Id is completely filled.</div>
             </li>
             <li>
-                <span class="bilingual-text">إذا كانت أي معلومات ناقصة أو غير واضحة، يرجى طلب التصحيح من طالب العمل (المشغل).</span>
+                <input type="checkbox" class="step-checkbox" id="step3">
+                <label for="step3" class="bilingual-text">إذا كانت أي معلومات ناقصة أو غير واضحة، يرجى طلب التصحيح من طالب العمل (المشغل).</label>
                 <div class="en-text">If any information is missing or not clear, please ask requestor (operator) to correct.</div>
             </li>
             <li>
-                <span class="bilingual-text">التحقق من كتابة معرف المعدة المطلوبة في البطاقة بشكل كامل.</span>
+                <input type="checkbox" class="step-checkbox" id="step4">
+                <label for="step4" class="bilingual-text">التحقق من كتابة معرف المعدة المطلوبة في البطاقة بشكل كامل.</label>
                 <div class="en-text">Check if the equipment requested Tag Id is completely mentioned.</div>
             </li>
             <li>
-                <span class="bilingual-text">تحديد موقع المغذي للمعدة المطلوبة وتسجيله على بطاقة العزل، سيساعد ذلك في التحقق المزدوج من المغذي الصحيح لتطبيق وإطلاق العزل.</span>
+                <input type="checkbox" class="step-checkbox" id="step5">
+                <label for="step5" class="bilingual-text">تحديد موقع المغذي للمعدة المطلوبة وتسجيله على بطاقة العزل، سيساعد ذلك في التحقق المزدوج.</label>
                 <div class="en-text">Identify the feeder location of the requested equipment and register the same on LOTO Tag Id. This will help to cross verify the right feeder to apply and release LOTO.</div>
                 <div class="highlight-box">
                     <strong>-- Complete Feeder location (Example : MC.2103.14.U06_CC01)(MCC number, Row & Location)</strong> need to be mentioned on the third part of the LOTO Tag, this will helpful to identify the exact location while applying and releasing LOTO.
                 </div>
             </li>
             <li>
-                <span class="bilingual-text">في حال عدم تطابق موقع المغذي والمعدة المطلوبة، لا تقم بتطبيق العزل وأكد المعدة مرة أخرى مع طالب العمل (المشغل).</span>
+                <input type="checkbox" class="step-checkbox" id="step6">
+                <label for="step6" class="bilingual-text">في حال عدم تطابق موقع المغذي والمعدة المطلوبة، لا تقم بتطبيق العزل وأكد المعدة مرة أخرى مع طالب العمل.</label>
                 <div class="en-text">In case the feeder location and the requested equipment is not matching, don't apply LOTO and confirm the equipment again with the requestor (operator).</div>
             </li>
             <li>
-                <span class="bilingual-text">يجب على منفذ العزل التأكد مع غرفة التحكم (CCR) أن المعدة المطلوبة في وضع الإيقاف. وفي حال كانت معدة متحركة (مثل الرافعات) يتم التأكد مع مشغل المعدة.</span>
-                <div class="en-text">LOTO Executer has to confirm with CCR that the requested equipment is in off condition. (26759522 & 24 VOPC and 26759523 & 21 VODC). IF IT IS MOBILE EQUIPMENT (EXAMPLE UNLOADERS & SHIPLOADER) CONFIRM WITH EQUIPMENT OPERATOR.</div>
+                <input type="checkbox" class="step-checkbox" id="step7">
+                <label for="step7" class="bilingual-text">يجب على منفذ العزل التأكد مع غرفة التحكم (CCR) أن المعدة في وضع الإيقاف (أو مع مشغل المعدة للمعدات المتحركة).</label>
+                <div class="en-text">LOTO Executer has to confirm with CCR that the requested equipment is in off condition. (26759522 & 24 VOPC and 26759523 & 21 VODC). IF IT IS MOBILE EQUIPMENT CONFIRM WITH EQUIPMENT OPERATOR.</div>
             </li>
             <li>
-                <span class="bilingual-text">عند مطابقة موقع المغذي والمعدة المطلوبة فقط، قم بتطبيق العزل.</span>
+                <input type="checkbox" class="step-checkbox" id="step8">
+                <label for="step8" class="bilingual-text">عند مطابقة موقع المغذي والمعدة المطلوبة فقط، قم بتطبيق العزل.</label>
                 <div class="en-text">When only the feeder location and requested equipment is matching, please apply LOTO.</div>
             </li>
             <li>
-                <span class="bilingual-text">قبل تسليم بطاقة العزل لطالب العمل للمضي قدماً في اختبار الطاقة الصفرية، يرجى تأكيد العزل مع مشغل غرفة التحكم.</span>
+                <input type="checkbox" class="step-checkbox" id="step9">
+                <label for="step9" class="bilingual-text">قبل تسليم بطاقة العزل لطالب العمل لاختبار الطاقة الصفرية، يرجى تأكيد العزل مع مشغل غرفة التحكم.</label>
                 <div class="en-text">Before handing over the LOTO Tag ID to requestor in order to proceed for zero energy test, please confirm the LOTO with CCR operator.</div>
             </li>
             <li>
-                <span class="bilingual-text">إذا لم يتم تأكيد العزل، قم بتطبيقه على المعدة الصحيحة.</span>
+                <input type="checkbox" class="step-checkbox" id="step10">
+                <label for="step10" class="bilingual-text">إذا لم يتم تأكيد العزل، قم بتطبيقه على المعدة الصحيحة.</label>
                 <div class="en-text">If LOTO not confirmed then apply LOTO on the right equipment.</div>
             </li>
             <li>
-                <span class="bilingual-text">عند تأكيد العزل من مشغل غرفة التحكم، أعد بطاقة العزل لطالب العمل للمتابعة في إجراء اختبار الطاقة الصفرية.</span>
+                <input type="checkbox" class="step-checkbox" id="step11">
+                <label for="step11" class="bilingual-text">عند تأكيد العزل من غرفة التحكم، أعد بطاقة العزل لطالب العمل للمتابعة في إجراء اختبار الطاقة الصفرية.</label>
                 <div class="en-text">On confirmation of LOTO from CCR operator, return the LOTO Tag Id to requestor to proceed further to perform Zero Energy Test.</div>
             </li>
         </ol>
+
+        <!-- زر إرسال التقرير عبر الإيميل -->
+        <div class="submit-section">
+            <h3 style="margin-top: 0; color: #333; font-size: 16px;">إرسال تقرير إتمام الخطوات إلى رئيس القسم / Send Report</h3>
+            <button class="submit-btn" onclick="sendViaEmail()">✉️ إرسال التقرير عبر الإيميل / Send via Email</button>
+        </div>
 
         <div class="note-section">
             <h3>Note / ملاحظة:</h3>
@@ -210,6 +261,50 @@
             </ul>
         </div>
     </div>
+
+    <script>
+        function sendViaEmail() {
+            const techName = document.getElementById('technicianName').value.trim();
+            const tagNum = document.getElementById('tagNumber').value.trim();
+            const supervisorEmail = document.getElementById('supervisorEmail').value.trim();
+
+            if(!techName || !tagNum) {
+                alert('الرجاء إدخال اسم الفني ورقم المعدة قبل الإرسال!');
+                return;
+            }
+
+            // حساب عدد الخطوات التي تم تأكيدها
+            let completedSteps = 0;
+            for(let i = 1; i <= 11; i++) {
+                if(document.getElementById('step' + i).checked) {
+                    completedSteps++;
+                }
+            }
+
+            // استخراج التاريخ والوقت الحالي بدقة بالدقيقة
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB');
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            const fullDateTime = `${dateStr} - ${timeStr}`;
+
+            // تجهيز محتوى الإيميل
+            const subject = encodeURIComponent(`LOTO Completion Report - Equipment: ${tagNum}`);
+            
+            let bodyText = `LOTO Execution Report\n`;
+            bodyText += `----------------------------------------\n`;
+            bodyText += `Technician Name: ${techName}\n`;
+            bodyText += `Equipment Tag Number: ${tagNum}\n`;
+            bodyText += `Completion Time: ${fullDateTime}\n`;
+            bodyText += `Steps Confirmed: ${completedSteps} out of 11 steps completed successfully.\n`;
+            bodyText += `----------------------------------------\n`;
+            bodyText += `All 11 LOTO verification steps have been reviewed and applied according to the standard plant procedure.\n`;
+
+            const encodedBody = encodeURIComponent(bodyText);
+
+            // فتح تطبيق الإيميل مع تعبئة البيانات تلقائياً
+            window.location.href = `mailto:${supervisorEmail}?subject=${subject}&body=${encodedBody}`;
+        }
+    </script>
 
 </body>
 </html>
