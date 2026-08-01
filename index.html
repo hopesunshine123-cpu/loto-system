@@ -123,13 +123,6 @@
             color: #555;
             font-size: 13px;
         }
-        .footer-text {
-            text-align: center;
-            font-size: 11px;
-            color: #adb5bd;
-            margin-top: 25px;
-            direction: ltr;
-        }
     </style>
 </head>
 <body>
@@ -147,43 +140,51 @@
             </div>
         </div>
 
-        <h2>LOTO Procedure Steps / خطوات العزل السريعة</h2>
+        <h2>LOTO Procedure Steps / خطوات العزل الشاملة</h2>
         
         <ol>
             <li>
-                <span class="bilingual-text">استلام بطاقة العزل من طالب العمل (التشغيل) والتأكد من تعبئتها بالكامل.</span>
-                <div class="en-text">Receive and verify LOTO tag is fully filled by requestor.</div>
+                <span class="bilingual-text">استلام بطاقة العزل من طالب العمل (التشغيل).</span>
+                <div class="en-text">Receive LOTO tag id from requestor (Operation).</div>
             </li>
             <li>
-                <span class="bilingual-text">التحقق من صحة واكتمال معرف المعدة (Tag ID) المطلوبة.</span>
-                <div class="en-text">Check if the requested equipment Tag ID is correct.</div>
+                <span class="bilingual-text">التأكد من أن بطاقة العزل معبأة بالكامل، وإذا كان هناك نقص اطلب تصحيحه من المشغل.</span>
+                <div class="en-text">Check if LOTO Tag Id is completely filled. If missing info, ask requestor to correct.</div>
             </li>
             <li>
-                <span class="bilingual-text">تحديد موقع المغذي بدقة (MCC, Row & Location) وتسجيله على البطاقة للتحقق المطابق.</span>
-                <div class="en-text">Identify and register the exact feeder location on the LOTO tag.</div>
+                <span class="bilingual-text">التحقق من كتابة معرف المعدة المطلوبة في البطاقة بشكل كامل.</span>
+                <div class="en-text">Check if the equipment requested Tag Id is completely mentioned.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">تحديد موقع المغذي للمعدة وتسجيله على البطاقة للتحقق من صحته أثناء العزل والإلغاء.</span>
+                <div class="en-text">Identify the feeder location of requested equipment and register it on the LOTO tag.</div>
                 <div class="highlight-box">
-                    <strong>Example:</strong> MCC.2103.14.U06_CC01 (MCC, Row & Location).
+                    <strong>Example:</strong> MCC.2103.14.U06_CC01 (MCC number, Row & Location).
                 </div>
             </li>
             <li>
-                <span class="bilingual-text">في حال عدم تطابق المغذي مع المعدة، أوقف العملية وراجع المشغل فوراً.</span>
-                <div class="en-text">If locations don't match, do not apply LOTO and re-confirm with operator.</div>
+                <span class="bilingual-text">في حال عدم تطابق موقع المغذي مع المعدة المطلوبة، لا تقم بالعزل وراجع المشغل فوراً.</span>
+                <div class="en-text">In case feeder location and equipment don't match, don't apply LOTO and re-confirm with operator.</div>
             </li>
             <li>
                 <span class="bilingual-text">التأكد مع غرفة التحكم (CCR) أو مشغل المعدة أن المعدة في وضع الإيقاف (Off).</span>
-                <div class="en-text">Confirm with CCR (or equipment operator for mobile units) that equipment is off.</div>
+                <div class="en-text">Confirm with CCR that equipment is in off condition (For mobile equipment, confirm with operator).</div>
             </li>
             <li>
-                <span class="bilingual-text">عند مطابقة البيانات تماماً، قم بتطبيق العزل (LOTO).</span>
-                <div class="en-text">Apply LOTO only when feeder and equipment match.</div>
+                <span class="bilingual-text">عند مطابقة موقع المغذي والمعدة فقط، قم بتطبيق العزل (LOTO).</span>
+                <div class="en-text">When only the feeder location and requested equipment match, please apply LOTO.</div>
             </li>
             <li>
-                <span class="bilingual-text">تأكيد العزل مع غرفة التحكم قبل تسليم البطاقة لاختبار الطاقة الصفرية.</span>
-                <div class="en-text">Confirm LOTO with CCR before handing tag to requestor for Zero Energy Test.</div>
+                <span class="bilingual-text">تأكيد العزل مع مشغل غرفة التحكم قبل تسليم البطاقة لاختبار الطاقة الصفرية.</span>
+                <div class="en-text">Confirm LOTO with CCR operator before handing over tag to requestor for Zero Energy Test.</div>
             </li>
             <li>
-                <span class="bilingual-text">إعادة البطاقة لطالب العمل لمتابعة اختبار الطاقة الصفرية بعد التأكيد.</span>
-                <div class="en-text">Return LOTO tag to requestor to perform Zero Energy Test after confirmation.</div>
+                <span class="bilingual-text">إذا لم يتم تأكيد العزل، تأكد من تطبيقه على المعدة الصحيحة.</span>
+                <div class="en-text">If LOTO not confirmed, then apply LOTO on the right equipment.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">بعد تأكيد العزل من غرفة التحكم، أعد البطاقة لطالب العمل لمتابعة اختبار الطاقة الصفرية.</span>
+                <div class="en-text">On confirmation from CCR, return the LOTO Tag Id to requestor to perform Zero Energy Test.</div>
             </li>
         </ol>
 
@@ -191,14 +192,10 @@
             <h3>Note / ملاحظة سريعة:</h3>
             <ul>
                 <li>
-                    <span class="bilingual-text">إذا كنت مشغولاً بطلب طارئ ولا تستطيع تنفيذه بأمان، اعتذر واطلب المساعدة من زملائك أو رئيسك.</span>
-                    <div class="en-text" style="margin-top: 3px;">If uncomfortable with unplanned LOTO requests, seek help from colleagues or supervisor.</div>
+                    <span class="bilingual-text">إذا كنت مشغولاً بطلب طارئ ولا تستطيع تنفيذه بأمان، اعتذر واطلب المساعدة من زملائك أو أبلغ رئيسك.</span>
+                    <div class="en-text" style="margin-top: 3px;">In case you are engaged with job and uncomfortable with unplanned LOTO requests, seek help from colleagues or inform your head.</div>
                 </li>
             </ul>
-        </div>
-
-        <div class="footer-text">
-            Document Reference: LOTO-OP-001 | Valeo Kaizen Initiative
         </div>
     </div>
 
