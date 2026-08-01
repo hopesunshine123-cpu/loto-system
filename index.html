@@ -3,84 +3,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VALEO - نظام الإغلاق الآمن LOTO</title>
+    <title>LOTO Procedure System</title>
     <style>
-        :root { --valeo-green: #00a859; --danger-red: #d9534f; --dark-bg: #1e293b; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 15px; }
-        .card { max-width: 500px; background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); margin: 10px auto; border-top: 6px solid var(--valeo-green); }
-        .header { text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px; }
-        .header h1 { color: #0f172a; font-size: 22px; margin: 5px 0; }
-        .badge { background: #fee2e2; color: var(--danger-red); padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; display: inline-block; }
-        .input-group { margin-bottom: 15px; text-align: right; }
-        .input-group label { font-weight: bold; font-size: 14px; display: block; margin-bottom: 5px; }
-        .input-group input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
-        .step-item { background: #f1f5f9; border-right: 4px solid #94a3b8; padding: 12px 15px; margin-bottom: 12px; border-radius: 6px; }
-        .step-item label { cursor: pointer; display: flex; align-items: center; font-size: 15px; line-height: 1.4; }
-        .step-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--valeo-green); margin-left: 12px; flex-shrink: 0; }
-        .btn-submit { width: 100%; background: var(--valeo-green); color: white; padding: 14px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; }
-        .success-msg { display: none; background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 15px; border-radius: 8px; text-align: center; margin-top: 15px; font-weight: bold; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #dc3545;
+        }
+        .form-section {
+            background-color: #f1f3f5;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-right: 4px solid #dc3545;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: #495057;
+            font-size: 14px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+        .input-field:focus {
+            border-color: #dc3545;
+            outline: none;
+            box-shadow: 0 0 5px rgba(220, 53, 69, 0.25);
+        }
+        h2 {
+            color: #dc3545;
+            font-size: 24px;
+            border-bottom: 2px solid #dc3545;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        ol {
+            padding-right: 20px;
+            padding-left: 0;
+            font-size: 14px;
+        }
+        li {
+            margin-bottom: 15px;
+            padding-right: 8px;
+            text-align: right;
+        }
+        li::marker {
+            font-weight: bold;
+            color: #dc3545;
+        }
+        .bilingual-text {
+            display: block;
+            margin-bottom: 3px;
+        }
+        .en-text {
+            color: #555;
+            font-size: 13px;
+            direction: ltr;
+            text-align: left;
+            background: #fdfdfd;
+            padding: 3px 6px;
+            border-left: 3px solid #6c757d;
+            margin-top: 3px;
+        }
+        .highlight-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            direction: ltr;
+            text-align: left;
+        }
+        .note-section {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            text-align: right;
+        }
+        .note-section h3 {
+            color: #6c757d;
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        .note-section ul {
+            margin: 0;
+            padding-right: 20px;
+            padding-left: 0;
+            color: #555;
+            font-size: 13px;
+        }
+        .footer-text {
+            text-align: center;
+            font-size: 11px;
+            color: #adb5bd;
+            margin-top: 25px;
+            direction: ltr;
+        }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <div class="header">
-            <span class="badge">⚠️ إجراءات سلامة إلزامية</span>
-            <h1>نظام الإغلاق والوسم (LOTO)</h1>
-            <p style="font-size: 13px; color: #64748b; margin: 0;">لوحة التحكم والمحركات - Valeo Safety First</p>
+    <div class="container">
+        <!-- خانات تفاعلية للكتابة -->
+        <div class="form-section">
+            <div class="form-group">
+                <label for="technicianName">اسم الفني / Technician Name:</label>
+                <input type="text" id="technicianName" class="input-field" placeholder="اكتب اسم الفني هنا ...">
+            </div>
+            <div class="form-group">
+                <label for="tagNumber">رقم المعدة / Equipment Tag Number:</label>
+                <input type="text" id="tagNumber" class="input-field" placeholder="اكتب رقم تيغ المعدة هنا ...">
+            </div>
         </div>
 
-        <div class="input-group">
-            <label>اسم الفني المسئول:</label>
-            <input type="text" id="techName" placeholder="أدخل اسمك الكريم">
+        <h2>LOTO Procedure Steps / خطوات العزل السريعة</h2>
+        
+        <ol>
+            <li>
+                <span class="bilingual-text">استلام بطاقة العزل من طالب العمل (التشغيل) والتأكد من تعبئتها بالكامل.</span>
+                <div class="en-text">Receive and verify LOTO tag is fully filled by requestor.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">التحقق من صحة واكتمال معرف المعدة (Tag ID) المطلوبة.</span>
+                <div class="en-text">Check if the requested equipment Tag ID is correct.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">تحديد موقع المغذي بدقة (MCC, Row & Location) وتسجيله على البطاقة للتحقق المطابق.</span>
+                <div class="en-text">Identify and register the exact feeder location on the LOTO tag.</div>
+                <div class="highlight-box">
+                    <strong>Example:</strong> MCC.2103.14.U06_CC01 (MCC, Row & Location).
+                </div>
+            </li>
+            <li>
+                <span class="bilingual-text">في حال عدم تطابق المغذي مع المعدة، أوقف العملية وراجع المشغل فوراً.</span>
+                <div class="en-text">If locations don't match, do not apply LOTO and re-confirm with operator.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">التأكد مع غرفة التحكم (CCR) أو مشغل المعدة أن المعدة في وضع الإيقاف (Off).</span>
+                <div class="en-text">Confirm with CCR (or equipment operator for mobile units) that equipment is off.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">عند مطابقة البيانات تماماً، قم بتطبيق العزل (LOTO).</span>
+                <div class="en-text">Apply LOTO only when feeder and equipment match.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">تأكيد العزل مع غرفة التحكم قبل تسليم البطاقة لاختبار الطاقة الصفرية.</span>
+                <div class="en-text">Confirm LOTO with CCR before handing tag to requestor for Zero Energy Test.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">إعادة البطاقة لطالب العمل لمتابعة اختبار الطاقة الصفرية بعد التأكيد.</span>
+                <div class="en-text">Return LOTO tag to requestor to perform Zero Energy Test after confirmation.</div>
+            </li>
+        </ol>
+
+        <div class="note-section">
+            <h3>Note / ملاحظة سريعة:</h3>
+            <ul>
+                <li>
+                    <span class="bilingual-text">إذا كنت مشغولاً بطلب طارئ ولا تستطيع تنفيذه بأمان، اعتذر واطلب المساعدة من زملائك أو رئيسك.</span>
+                    <div class="en-text" style="margin-top: 3px;">If uncomfortable with unplanned LOTO requests, seek help from colleagues or supervisor.</div>
+                </li>
+            </ul>
         </div>
 
-        <div class="input-group">
-            <label>رقم المحرك / اللوحة (Motor ID):</label>
-            <input type="text" id="motorId" value="MTR-VALEO-01" readonly style="background:#f8fafc;">
-        </div>
-
-        <hr style="border:0; border-top:1px solid #e2e8f0; margin: 20px 0;">
-
-        <h3>خطوات السلامة الإلزامية:</h3>
-
-        <div class="step-item">
-            <label><input type="checkbox" class="loto-check"> <b>1. الإبلاغ:</b> إبلاغ المشغلين بإيقاف المحرك للصيانة.</label>
-        </div>
-        <div class="step-item">
-            <label><input type="checkbox" class="loto-check"> <b>2. الإيقاف:</b> إطفاء المحرك من زر التحكم الرئيسي (Off).</label>
-        </div>
-        <div class="step-item">
-            <label><input type="checkbox" class="loto-check"> <b>3. العزل:</b> فصل القاطع الكهربائي الرئيسي (Circuit Breaker).</label>
-        </div>
-        <div class="step-item">
-            <label><input type="checkbox" class="loto-check"> <b>4. القفل والوسم:</b> تركيب قفل الأمان الشخصي وبطاقة التحذير.</label>
-        </div>
-        <div class="step-item">
-            <label><input type="checkbox" class="loto-check"> <b>5. تفريغ الطاقة:</b> التأكد من تفريغ أي طاقة متبقية.</label>
-        </div>
-        <div class="step-item">
-            <label><input type="checkbox" class="loto-check"> <b>6. التحقق:</b> محاولة تشغيل المحرك للتأكد من العزل التام 100%.</label>
-        </div>
-
-        <button class="btn-submit" onclick="submitLoto()">تأكيد وإتمام السلامة</button>
-
-        <div class="success-msg" id="successBox">
-            ✅ تم تسجيل إتمام خطوات LOTO بنجاح!<br>
-            يمكنك الآن البدء بعملية الصيانة بأمان.
+        <div class="footer-text">
+            Document Reference: LOTO-OP-001 | Valeo Kaizen Initiative
         </div>
     </div>
 
-    <script>
-        function submitLoto() {
-            const name = document.getElementById('techName').value;
-            const checkboxes = document.querySelectorAll('.loto-check');
-            let allChecked = true;
-            checkboxes.forEach(cb => { if(!cb.checked) allChecked = false; });
-            if (!name) { alert('الرجاء كتابة اسم الفني أولاً!'); return; }
-            if (!allChecked) { alert('⚠️ تنبيه سلامة: يجب التأشير على جميع الخطوات الـ 6 لضمان الأمان!'); return; }
-            document.getElementById('successBox').style.display = 'block';
-        }
-    </script>
 </body>
 </html>
