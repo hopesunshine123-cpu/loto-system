@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +27,7 @@
             padding: 15px 20px;
             border-radius: 8px;
             margin-bottom: 20px;
-            border-left: 4px solid #dc3545;
+            border-right: 4px solid #dc3545;
         }
         .form-group {
             margin-bottom: 12px;
@@ -50,6 +50,11 @@
             border-radius: 4px;
             box-sizing: border-box;
             background-color: #fff;
+            direction: ltr;
+        }
+        .input-field::placeholder {
+            direction: rtl;
+            text-align: right;
         }
         .input-field:focus {
             border-color: #dc3545;
@@ -63,18 +68,37 @@
             padding-bottom: 10px;
             margin-top: 0;
             margin-bottom: 20px;
+            text-align: right;
         }
         ol {
-            padding-left: 20px;
+            padding-right: 20px;
+            padding-left: 0;
             font-size: 14px;
         }
         li {
-            margin-bottom: 15px;
-            padding-left: 5px;
+            margin-bottom: 18px;
+            padding-right: 5px;
+            text-align: right;
         }
         li::marker {
             font-weight: bold;
             color: #dc3545;
+        }
+        .bilingual-text {
+            display: block;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 3px;
+        }
+        .en-text {
+            color: #555;
+            font-size: 13px;
+            direction: ltr;
+            text-align: left;
+            background: #fdfdfd;
+            padding: 4px 8px;
+            border-left: 3px solid #dc3545;
+            margin-top: 4px;
         }
         .highlight-box {
             background-color: #fff3cd;
@@ -84,11 +108,14 @@
             margin-top: 8px;
             border-radius: 4px;
             font-size: 13px;
+            direction: ltr;
+            text-align: left;
         }
         .note-section {
             margin-top: 25px;
             padding-top: 15px;
             border-top: 1px solid #e0e0e0;
+            text-align: right;
         }
         .note-section h3 {
             color: #6c757d;
@@ -98,10 +125,11 @@
         }
         .note-section ul {
             margin: 0;
-            padding-left: 20px;
+            padding-right: 20px;
+            padding-left: 0;
             color: #555;
             font-size: 13px;
-            list-style-type: lower-alpha;
+            list-style-type: disc;
         }
     </style>
 </head>
@@ -111,40 +139,74 @@
         <!-- خانات تفاعلية للكتابة -->
         <div class="form-section">
             <div class="form-group">
-                <label for="technicianName">Technician Name:</label>
-                <input type="text" id="technicianName" class="input-field" placeholder="Enter technician name...">
+                <label for="technicianName">اسم الفني / Technician Name:</label>
+                <input type="text" id="technicianName" class="input-field" placeholder="اكتب اسم الفني / Enter technician name...">
             </div>
             <div class="form-group">
-                <label for="tagNumber">Equipment Tag Number:</label>
-                <input type="text" id="tagNumber" class="input-field" placeholder="Enter equipment tag number...">
+                <label for="tagNumber">رقم المعدة / Equipment Tag Number:</label>
+                <input type="text" id="tagNumber" class="input-field" placeholder="اكتب رقم المعدة / Enter tag number...">
             </div>
         </div>
 
-        <h2>LOTO Procedure Steps:</h2>
+        <h2>LOTO Procedure Steps / خطوات العزل:</h2>
         
         <ol>
-            <li>Receive LOTO tag id from requestor (Operation).</li>
-            <li>Check if LOTO Tag Id is completely filled.</li>
-            <li>If any information is missing or not clear, please ask requestor (operator) to correct.</li>
-            <li>Check if the equipment requested Tag Id is completely mentioned.</li>
             <li>
-                Identify the feeder location of the requested equipment and register the same on LOTO Tag Id. This will help to cross verify the right feeder to apply and release LOTO.
+                <span class="bilingual-text">استلام بطاقة العزل من طالب العمل (التشغيل).</span>
+                <div class="en-text">Receive LOTO tag id from requestor (Operation).</div>
+            </li>
+            <li>
+                <span class="bilingual-text">التأكد من أن بطاقة العزل معبأة بالكامل.</span>
+                <div class="en-text">Check if LOTO Tag Id is completely filled.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">إذا كانت أي معلومات ناقصة أو غير واضحة، يرجى طلب التصحيح من طالب العمل (المشغل).</span>
+                <div class="en-text">If any information is missing or not clear, please ask requestor (operator) to correct.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">التحقق من كتابة معرف المعدة المطلوبة في البطاقة بشكل كامل.</span>
+                <div class="en-text">Check if the equipment requested Tag Id is completely mentioned.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">تحديد موقع المغذي للمعدة المطلوبة وتسجيله على بطاقة العزل، سيساعد ذلك في التحقق المزدوج من المغذي الصحيح لتطبيق وإطلاق العزل.</span>
+                <div class="en-text">Identify the feeder location of the requested equipment and register the same on LOTO Tag Id. This will help to cross verify the right feeder to apply and release LOTO.</div>
                 <div class="highlight-box">
                     <strong>-- Complete Feeder location (Example : MC.2103.14.U06_CC01)(MCC number, Row & Location)</strong> need to be mentioned on the third part of the LOTO Tag, this will helpful to identify the exact location while applying and releasing LOTO.
                 </div>
             </li>
-            <li>In case the feeder location and the requested equipment is not matching, don't apply LOTO and confirm the equipment again with the requestor (operator).</li>
-            <li>LOTO Executer has to confirm with CCR that the requested equipment is in off condition. (26759522 & 24 VOPC and 26759523 & 21 VODC). IF IT IS MOBILE EQUIPMENT (EXAMPLE UNLOADERS & SHIPLOADER) CONFIRM WITH EQUIPMENT OPERATOR.</li>
-            <li>When only the feeder location and requested equipment is matching, please apply LOTO.</li>
-            <li>Before handing over the LOTO Tag ID to requestor in order to proceed for zero energy test, please confirm the LOTO with CCR operator.</li>
-            <li>If LOTO not confirmed then apply LOTO on the right equipment.</li>
-            <li>On confirmation of LOTO from CCR operator, return the LOTO Tag Id to requestor to proceed further to perform Zero Energy Test.</li>
+            <li>
+                <span class="bilingual-text">في حال عدم تطابق موقع المغذي والمعدة المطلوبة، لا تقم بتطبيق العزل وأكد المعدة مرة أخرى مع طالب العمل (المشغل).</span>
+                <div class="en-text">In case the feeder location and the requested equipment is not matching, don't apply LOTO and confirm the equipment again with the requestor (operator).</div>
+            </li>
+            <li>
+                <span class="bilingual-text">يجب على منفذ العزل التأكد مع غرفة التحكم (CCR) أن المعدة المطلوبة في وضع الإيقاف. وفي حال كانت معدة متحركة (مثل الرافعات) يتم التأكد مع مشغل المعدة.</span>
+                <div class="en-text">LOTO Executer has to confirm with CCR that the requested equipment is in off condition. (26759522 & 24 VOPC and 26759523 & 21 VODC). IF IT IS MOBILE EQUIPMENT (EXAMPLE UNLOADERS & SHIPLOADER) CONFIRM WITH EQUIPMENT OPERATOR.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">عند مطابقة موقع المغذي والمعدة المطلوبة فقط، قم بتطبيق العزل.</span>
+                <div class="en-text">When only the feeder location and requested equipment is matching, please apply LOTO.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">قبل تسليم بطاقة العزل لطالب العمل للمضي قدماً في اختبار الطاقة الصفرية، يرجى تأكيد العزل مع مشغل غرفة التحكم.</span>
+                <div class="en-text">Before handing over the LOTO Tag ID to requestor in order to proceed for zero energy test, please confirm the LOTO with CCR operator.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">إذا لم يتم تأكيد العزل، قم بتطبيقه على المعدة الصحيحة.</span>
+                <div class="en-text">If LOTO not confirmed then apply LOTO on the right equipment.</div>
+            </li>
+            <li>
+                <span class="bilingual-text">عند تأكيد العزل من مشغل غرفة التحكم، أعد بطاقة العزل لطالب العمل للمتابعة في إجراء اختبار الطاقة الصفرية.</span>
+                <div class="en-text">On confirmation of LOTO from CCR operator, return the LOTO Tag Id to requestor to proceed further to perform Zero Energy Test.</div>
+            </li>
         </ol>
 
         <div class="note-section">
-            <h3>Note:</h3>
+            <h3>Note / ملاحظة:</h3>
             <ul>
-                <li>In case you are engaged with job and some unplanned LOTO requests are coming to you, please evaluate yourself that you are comfortable to execute LOTO, if you are not comfortable to apply LOTO don't apply and seek help from your colleagues and otherwise inform your head.</li>
+                <li>
+                    <span class="bilingual-text">في حال كنت منشغلاً بعملك وجاءتك طلبات عزل غير طارئة، قيّم قدرتك على تنفيذها براحة وأمان، وإن لم تكن مرتاحاً فلا تطبقها واطلب المساعدة من زملائك أو أبلغ رئيسك.</span>
+                    <div class="en-text" style="margin-top: 4px; direction: ltr; text-align: left;">In case you are engaged with job and some unplanned LOTO requests are coming to you, please evaluate yourself that you are comfortable to execute LOTO, if you are not comfortable to apply LOTO don't apply and seek help from your colleagues and otherwise inform your head.</div>
+                </li>
             </ul>
         </div>
     </div>
